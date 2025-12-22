@@ -295,6 +295,21 @@ nav ul li a:hover::after {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.project-date {
+    color: #ffd700; /* O il colore di accento che usi, es. oro/giallo */
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    margin-top: -10px; /* Per avvicinarlo al titolo */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.project-date i {
+    font-size: 0.8rem;
+}
+
 .project-card:hover {
     transform: translateY(-8px);
     box-shadow: 0 8px 25px var(--shadow-color);
