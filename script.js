@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
       else v.pause();
     });
   }, { threshold: 0.4 });
-  document.querySelectorAll('.project-media video').forEach(v => videoObserver.observe(v));
+  document.querySelectorAll('.project-media video, .feature-media video, .clip video').forEach(v => videoObserver.observe(v));
 
   /* ---------- Lightbox ---------- */
   const lightbox = document.getElementById('lightbox');
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lightbox.hidden) closeLb(); });
 
   /* ---------- Reveal on scroll ---------- */
-  const revealTargets = document.querySelectorAll('.section-head, .feature, .tl-item, .project, .edu, .skill-group, .gallery, .contact');
+  const revealTargets = document.querySelectorAll('.section-head, .feature, .clip, .tl-item, .project, .edu, .skill-group, .gallery, .contact');
   revealTargets.forEach(el => el.classList.add('reveal'));
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {

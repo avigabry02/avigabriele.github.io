@@ -30,6 +30,7 @@
     <nav class="nav container">
       <a href="#top" class="brand">Gabriele Avi</a>
       <ul class="nav-links" id="nav-links">
+        <li><a href="#playground">Drive it</a></li>
         <li><a href="#now">Now</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
@@ -73,22 +74,83 @@
         </ul>
       </div>
 
-      <!-- A damped step response: a small nod to control theory -->
-      <figure class="hero-plot" aria-hidden="true">
-        <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet">
-          <g class="grid">
-            <line x1="40" y1="220" x2="390" y2="220"/>
-            <line x1="40" y1="20"  x2="40"  y2="220"/>
-            <line x1="40" y1="80"  x2="390" y2="80" class="ref"/>
-          </g>
-          <path class="plot-cmd" d="M40 220 L60 220 L60 80 L390 80"/>
-          <path class="plot-resp" id="resp-path" d=""/>
-          <text x="392" y="74" class="plot-label" text-anchor="end">r(t)</text>
-          <text x="392" y="238" class="plot-label" text-anchor="end">t</text>
-          <text x="46" y="32" class="plot-label">y(t)</text>
-        </svg>
-        <figcaption>step response · ζ = 0.35</figcaption>
-      </figure>
+      <aside class="hero-card">
+        <p class="hc-label">Currently</p>
+        <div class="hc-row">
+          <span class="logo-tile"><img src="assets/logos/berkeley-seal.png" alt="UC Berkeley"></span>
+          <div><strong>UC Berkeley · MPC Lab</strong><span>Visiting researcher, MSc thesis</span></div>
+        </div>
+        <p class="hc-label">Before</p>
+        <div class="hc-row">
+          <span class="logo-tile"><img src="assets/logos/tesla.svg" alt="Tesla"></span>
+          <div><strong>Tesla</strong><span>Vehicle dynamics controls intern</span></div>
+        </div>
+        <div class="hc-row">
+          <span class="logo-tile"><img src="assets/logos/dynamis.png" alt="Dynamis PRC"></span>
+          <div><strong>Formula Student Dynamis</strong><span>Torque vectoring control</span></div>
+        </div>
+        <p class="hc-label">Studies</p>
+        <div class="hc-logos">
+          <span class="logo-tile"><img src="assets/logos/polimi.png" alt="Politecnico di Milano"></span>
+          <span class="logo-tile"><img src="assets/logos/tuberlin.svg" alt="TU Berlin"></span>
+          <span class="logo-tile"><img src="assets/logos/trento.png" alt="Università di Trento"></span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- LIVE SIMULATOR -->
+    <section id="playground" class="container pg-section">
+      <div class="pg" id="pg" tabindex="0" aria-label="Interactive simulation of the Go2-W robot">
+        <div class="pg-canvas"></div>
+        <video class="pg-poster" src="assets/video/go2w/closeup.mp4" poster="assets/video/go2w/closeup.jpg" muted loop playsinline autoplay></video>
+        <div class="pg-loading"><span class="spinner"></span><span id="pg-status">Loading the simulator…</span></div>
+
+        <div class="pg-title">
+          <span class="pg-badge"><span class="dot"></span> Live · MuJoCo physics in your browser</span>
+          <h2>Drive the Go2-W</h2>
+          <p class="pg-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to drive · drag the robot to push it · drag the floor to look around</p>
+        </div>
+
+        <div class="pg-panel">
+          <label class="switch-row">
+            <span><strong>Active leveling</strong><small>legs keep the body level</small></span>
+            <input type="checkbox" id="pg-level" checked><span class="switch"></span>
+          </label>
+          <label class="slider-row"><span>Ride height <b id="pg-height-v"></b></span>
+            <input type="range" id="pg-height" min="22" max="30" step="1" value="28"></label>
+          <label class="slider-row"><span>Lean (roll) <b id="pg-roll-v"></b></span>
+            <input type="range" id="pg-roll" min="-6" max="6" step="1" value="0"></label>
+          <label class="slider-row"><span>Pitch <b id="pg-pitch-v"></b></span>
+            <input type="range" id="pg-pitch" min="-6" max="6" step="1" value="0"></label>
+          <div class="pg-buttons">
+            <button id="pg-bank" class="pg-btn"><i class="fa-solid fa-road"></i> Try the banked lane</button>
+            <button id="pg-reset" class="pg-btn ghost"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+          </div>
+        </div>
+
+        <div class="pg-hud">
+          <div class="pg-readouts">
+            <span><small>speed</small><b id="pg-speed">0.00</b> m/s</span>
+            <span class="c-roll"><small>roll</small><b id="pg-rollv">0.0</b>°</span>
+            <span class="c-pitch"><small>pitch</small><b id="pg-pitchv">0.0</b>°</span>
+          </div>
+          <canvas id="pg-trace"></canvas>
+          <p class="pg-trace-label">body roll and pitch, last 10 s (±20°)</p>
+        </div>
+
+        <div class="pg-pad" aria-label="Drive buttons">
+          <button data-drive="up" aria-label="Forward"><i class="fa-solid fa-chevron-up"></i></button>
+          <button data-drive="left" aria-label="Turn left"><i class="fa-solid fa-chevron-left"></i></button>
+          <button data-drive="down" aria-label="Backward"><i class="fa-solid fa-chevron-down"></i></button>
+          <button data-drive="right" aria-label="Turn right"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+      <p class="pg-note">
+        Try it: drive onto the orange banked lane with leveling on, then off, and watch the roll trace.
+        Physics: <a href="https://github.com/google-deepmind/mujoco" target="_blank" rel="noopener">MuJoCo</a> compiled to WebAssembly.
+        Robot model: <a href="https://github.com/unitreerobotics/unitree_mujoco" target="_blank" rel="noopener">Unitree Go2-W</a> (BSD-3).
+        The controller (leg suspension from inverse kinematics, leveling, skid steering) is a simplified one I wrote for this page, not the lab's research controller.
+      </p>
     </section>
 
     <!-- NOW -->
@@ -99,7 +161,10 @@
       </div>
       <article class="feature">
         <div class="feature-body">
-          <p class="meta">UC Berkeley · Model Predictive Control Lab · Nov. 2026 – present</p>
+          <div class="feature-head">
+            <img src="assets/logos/berkeley-seal.png" alt="UC Berkeley seal" class="seal">
+            <p class="meta">UC Berkeley · Model Predictive Control Lab<br>Nov. 2026 – present</p>
+          </div>
           <h3>Predictive braking and active suspension on a wheel-legged robot</h3>
           <p>
             For my MSc thesis I am a visiting researcher in Prof. Francesco Borrelli's MPC Lab.
@@ -119,13 +184,26 @@
             <li>Hardware experiments</li>
           </ul>
         </div>
-        <div class="feature-side">
-          <div class="stat"><span class="stat-k">Plant</span><span class="stat-v">Unitree Go2-W</span></div>
-          <div class="stat"><span class="stat-k">Approach</span><span class="stat-v">MPC vs. learned policies</span></div>
-          <div class="stat"><span class="stat-k">Loop</span><span class="stat-v">sim → sysid → robot</span></div>
-          <div class="stat"><span class="stat-k">Advisor</span><span class="stat-v">Prof. F. Borrelli</span></div>
-        </div>
+        <figure class="feature-media">
+          <video src="assets/video/go2w/training.mp4" poster="assets/video/go2w/training.jpg" muted loop playsinline preload="metadata" aria-label="Many Go2-W robots training in parallel in Isaac Lab"></video>
+          <figcaption><i class="fa-solid fa-microchip"></i> Reinforcement learning in Isaac Lab: 64 of the 4096 robots trained in parallel, each with its own command.</figcaption>
+        </figure>
       </article>
+
+      <div class="clips">
+        <figure class="clip">
+          <video src="assets/video/go2w/closeup.mp4" poster="assets/video/go2w/closeup.jpg" muted loop playsinline preload="metadata" aria-label="Go2-W close-up while turning"></video>
+          <figcaption><strong>Car-like driving</strong>Accelerating and turning while the legs keep each wheel in place.</figcaption>
+        </figure>
+        <figure class="clip">
+          <video src="assets/video/go2w/slope.mp4" poster="assets/video/go2w/slope.jpg" muted loop playsinline preload="metadata" aria-label="Go2-W on a slope"></video>
+          <figcaption><strong>Slopes</strong>Driving up and down steep grades with the body kept level.</figcaption>
+        </figure>
+        <figure class="clip">
+          <video src="assets/video/go2w/skatepark.mp4" poster="assets/video/go2w/skatepark.jpg" muted loop playsinline preload="metadata" aria-label="Go2-W in a skate park"></video>
+          <figcaption><strong>Skate park</strong>A ramp, then a descent with a turn, on uneven terrain.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- EXPERIENCE -->
@@ -139,8 +217,10 @@
         <li class="tl-item">
           <div class="tl-date">Nov. 2026 – present<span>Berkeley, CA</span></div>
           <div class="tl-card">
-            <h3>Visiting Student Researcher (MSc thesis)</h3>
-            <p class="tl-org">UC Berkeley · MPC Lab</p>
+            <div class="tl-head">
+              <span class="logo-tile"><img src="assets/logos/berkeley-seal.png" alt="UC Berkeley"></span>
+              <div><h3>Visiting Student Researcher (MSc thesis)</h3><p class="tl-org">UC Berkeley · MPC Lab</p></div>
+            </div>
             <ul>
               <li>Researching predictive control of braking and active suspension on a legged robot under Prof. Francesco Borrelli.</li>
               <li>Comparing model-based and fully data-driven approaches for brake and suspension control of a quadruped robot.</li>
@@ -151,8 +231,10 @@
         <li class="tl-item">
           <div class="tl-date">Apr. – Sept. 2026<span>Spain</span></div>
           <div class="tl-card">
-            <h3>Vehicle Dynamics Controls Engineering Intern</h3>
-            <p class="tl-org">Tesla · Chassis Control Systems, at Applus+ IDIADA</p>
+            <div class="tl-head">
+              <span class="logo-pair"><span class="logo-tile"><img src="assets/logos/tesla.svg" alt="Tesla"></span><span class="logo-tile"><img src="assets/logos/idiada.png" alt="Applus+ IDIADA"></span></span>
+              <div><h3>Vehicle Dynamics Controls Engineering Intern</h3><p class="tl-org">Tesla · Chassis Control Systems, at Applus+ IDIADA</p></div>
+            </div>
             <ul>
               <li>Designed and simulated suspension control algorithms (LQR, H<sub>∞</sub>) in MATLAB/Simulink and C to improve vehicle dynamics.</li>
               <li>Performed system identification and suspension valve calibration; developed automated test procedures for hardware rigs.</li>
@@ -164,8 +246,10 @@
         <li class="tl-item">
           <div class="tl-date">May – Dec. 2025<span>Milan, Italy</span></div>
           <div class="tl-card">
-            <h3>Torque Vectoring Control</h3>
-            <p class="tl-org">Formula Student Team Dynamis</p>
+            <div class="tl-head">
+              <span class="logo-tile"><img src="assets/logos/dynamis.png" alt="Dynamis PRC"></span>
+              <div><h3>Torque Vectoring Control</h3><p class="tl-org">Formula Student Team Dynamis</p></div>
+            </div>
             <ul>
               <li>Developed an Extended Kalman Filter in MATLAB/Simulink fusing IMU and wheel-speed data for yaw-rate and vehicle-velocity estimation, checked against a Kistler reference sensor.</li>
               <li>Refined the non-linear vehicle model behind the torque-vectoring controller to optimize torque distribution and stability.</li>
@@ -177,8 +261,10 @@
         <li class="tl-item">
           <div class="tl-date">Oct. 2023 – July 2024<span>Trento, Italy</span></div>
           <div class="tl-card">
-            <h3>Chassis Design</h3>
-            <p class="tl-org">Formula Student Team Eagle</p>
+            <div class="tl-head">
+              <span class="logo-tile icon-tile"><i class="fa-solid fa-flag-checkered"></i></span>
+              <div><h3>Chassis Design</h3><p class="tl-org">Formula Student Team Eagle</p></div>
+            </div>
             <ul>
               <li>Redesigned the anti-roll bar support with topology optimization (nTopology), achieving a 70% mass reduction; verified in Ansys under 6 load cases.</li>
             </ul>
@@ -324,18 +410,21 @@
       </div>
       <div class="edu-grid">
         <div class="edu">
+          <span class="logo-tile edu-logo"><img src="assets/logos/polimi.png" alt="Politecnico di Milano"></span>
           <p class="meta">Sept. 2024 – Oct. 2027 (expected)</p>
           <h3>MSc Mechatronics and Robotics</h3>
           <p class="edu-school">Politecnico di Milano</p>
           <p class="edu-note">GPA 3.9 / 4.0 · Thesis at UC Berkeley</p>
         </div>
         <div class="edu">
+          <span class="logo-tile edu-logo"><img src="assets/logos/tuberlin.svg" alt="TU Berlin"></span>
           <p class="meta">Oct. 2025 – Mar. 2026</p>
           <h3>Erasmus exchange, Robotics &amp; Machine Learning</h3>
           <p class="edu-school">Technische Universität Berlin</p>
           <p class="edu-note">Berlin, Germany</p>
         </div>
         <div class="edu">
+          <span class="logo-tile edu-logo"><img src="assets/logos/trento.png" alt="Università di Trento"></span>
           <p class="meta">Sept. 2021 – Sept. 2024</p>
           <h3>BSc Industrial Engineering</h3>
           <p class="edu-school">Università di Trento</p>
@@ -420,6 +509,13 @@
     <img alt="">
   </div>
 
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
   <script src="script.js"></script>
+  <script type="module" src="sim/boot.js"></script>
 </body>
 </html>
