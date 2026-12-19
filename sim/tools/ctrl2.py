@@ -10,7 +10,7 @@ HMIN, HMAX = 0.17, 0.36
 LEGS = ["FL", "FR", "RL", "RR"]
 HIP = {"FL": (0.1934, 0.142), "FR": (0.1934, -0.142), "RL": (-0.1934, 0.142), "RR": (-0.1934, -0.142)}
 P = dict(KP=100.0, KD=3.0, KW=2.0, TW=8.0, FY=2.5, KYAW=1.5, ACC=1.2, YACC=2.0,
-         KA=1.2, KAD=0.12, KI=3.0, TC=2.0, TD=6.0, KWD=2.0, VMAX=1.0, WMAX=1.5, ALAT=0.8, LEAN=-1.0)
+         KA=1.2, KAD=0.12, KI=3.0, TC=2.0, TD=6.0, KWD=2.0, VMAX=1.0, WMAX=1.5, ALAT=0.8, LEAN=-1.0, KV=1.0, MEQ=20.0, TCB=3.0)
 
 
 def ik(h):
@@ -45,9 +45,14 @@ class Ctrl:
             d.qpos[s.idx[L + "calf"][0]] = c
         mujoco.mj_forward(s.m, d)
 
-    def step(s, d, v_cmd, w_cmd, dt):
+    def step(s, d, v_cmd, w_cmd, dt, lon=None):
+        """lon=(v_ref, a_ref): longitudinal tracking mode (brake test): feedforward from a_ref
+        plus feedback on body speed, instead of the rate-limited key command."""
         p = s.p
-        s.v += np.clip(v_cmd - s.v, -p["ACC"] * dt, p["ACC"] * dt)
+        if lon is None:
+            s.v += np.clip(v_cmd - s.v, -p["ACC"] * dt, p["ACC"] * dt)
+        else:
+            s.v = lon[0]
         s.w += np.clip(w_cmd - s.w, -p["YACC"] * dt, p["YACC"] * dt)
         roll, pitch = quat_rp(d.qpos[3:7])
         wx, wy, wz = d.qvel[3], d.qvel[4], d.qvel[5]
@@ -80,7 +85,15 @@ class Ctrl:
         common_err = s.v / RW - (left + right) / 2
         diff_des = w_ref * 0.142 * p["FY"] / RW                       # right minus left, per side
         diff_err = diff_des - (right - left) / 2
-        tc = np.clip(p["KW"] * common_err, -p["TC"], p["TC"])
+        if lon is None:
+            tc = np.clip(p["KW"] * common_err, -p["TC"], p["TC"])
+        else:
+            v_ref, a_ref = lon
+            yaw = np.arctan2(2 * (d.qpos[3] * d.qpos[6] + d.qpos[4] * d.qpos[5]), 1 - 2 * (d.qpos[5] ** 2 + d.qpos[6] ** 2))
+            v_body = d.qvel[0] * np.cos(yaw) + d.qvel[1] * np.sin(yaw)
+            w_wheel_ref = (v_ref + p["KV"] * (v_ref - v_body)) / RW
+            tc = p["KW"] * (w_wheel_ref - (left + right) / 2) + p["MEQ"] * a_ref * RW / 4
+            tc = np.clip(tc, -p["TCB"], p["TCB"])
         td = np.clip(p["KWD"] * diff_err, -p["TD"], p["TD"])
         for L in LEGS:
             hx, hy = HIP[L]

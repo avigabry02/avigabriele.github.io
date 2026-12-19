@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lightbox.hidden) closeLb(); });
 
   /* ---------- Reveal on scroll ---------- */
-  const revealTargets = document.querySelectorAll('.section-head, .feature, .clip, .tl-item, .project, .edu, .skill-group, .gallery, .contact');
+  const revealTargets = document.querySelectorAll('.section-head, .feature, .arch-wrap, .lon-card, .clip, .tl-item, .project, .edu, .skill-group, .gallery, .contact');
   revealTargets.forEach(el => el.classList.add('reveal'));
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {

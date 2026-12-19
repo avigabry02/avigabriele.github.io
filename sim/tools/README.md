@@ -13,3 +13,5 @@ How the files in `sim/model/` were made, and how the controller was tested.
 4. `mash2.py <scene.xml> <seconds>` drives with random key presses and counts falls.
 
 Needs `mujoco`, `numpy`, `fast-simplification`.
+
+- `brake_test.py`: offline brake test (accelerate, cruise, brake at a set deceleration) with the same controller, leveling on and off.

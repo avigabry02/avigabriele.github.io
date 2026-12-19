@@ -22,6 +22,7 @@ export const P = {
   KP: 100, KD: 3, KW: 2, FY: 2.5, KYAW: 1.5, ACC: 1.2, YACC: 2.0,
   KA: 1.2, KAD: 0.12, KI: 3.0, TC: 2.0, TD: 6.0, KWD: 2.0,
   VMAX: 1.0, WMAX: 1.5, ALAT: 0.8, LEAN: -1.0,
+  KV: 1.0, MEQ: 20, TCB: 3.0,           // brake test: speed feedback, feedforward mass, torque limit
 };
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
@@ -53,12 +54,14 @@ export class Controller {
     d.qpos[3] = Math.cos(yaw / 2); d.qpos[4] = 0; d.qpos[5] = 0; d.qpos[6] = Math.sin(yaw / 2);
     for (const L of LEGS) { d.qpos[this.idx[L + 'thigh'][0]] = t; d.qpos[this.idx[L + 'calf'][0]] = c; }
   }
-  step(d, vKey, wKey, dt) {
+  // lon = [vRef, aRef]: longitudinal tracking (brake test) instead of the key command
+  step(d, vKey, wKey, dt, lon = null) {
     const p = P;
     const vCmd = vKey * p.VMAX;
     const wLim = Math.min(p.WMAX, p.ALAT / Math.max(Math.abs(this.v), 0.3));
     const wCmd = wKey * wLim;
-    this.v += clamp(vCmd - this.v, -p.ACC * dt, p.ACC * dt);
+    if (lon) this.v = lon[0];
+    else this.v += clamp(vCmd - this.v, -p.ACC * dt, p.ACC * dt);
     this.w += clamp(wCmd - this.w, -p.YACC * dt, p.YACC * dt);
     const [roll, pitch] = quatRP(d.qpos[3], d.qpos[4], d.qpos[5], d.qpos[6]);
     const wx = d.qvel[3], wy = d.qvel[4], wz = d.qvel[5];
@@ -93,7 +96,17 @@ export class Controller {
     // a large drive torque makes the body pitch up (wheelie), steering needs more.
     const wl = LEGS.map((L) => d.qvel[this.idx[L + 'wheel'][1]]);   // FL FR RL RR
     const left = (wl[0] + wl[2]) / 2, right = (wl[1] + wl[3]) / 2;
-    const tc = clamp(p.KW * (this.v / RW - (left + right) / 2), -p.TC, p.TC);
+    let tc;
+    if (!lon) tc = clamp(p.KW * (this.v / RW - (left + right) / 2), -p.TC, p.TC);
+    else {
+      // longitudinal controller: feedforward from the reference acceleration (m a r / 4 per wheel)
+      // + feedback on the body speed, through the wheel speed loop
+      const [vRef, aRef] = lon;
+      const yaw = Math.atan2(2 * (d.qpos[3] * d.qpos[6] + d.qpos[4] * d.qpos[5]), 1 - 2 * (d.qpos[5] ** 2 + d.qpos[6] ** 2));
+      const vBody = d.qvel[0] * Math.cos(yaw) + d.qvel[1] * Math.sin(yaw);
+      const wWheelRef = (vRef + p.KV * (vRef - vBody)) / RW;
+      tc = clamp(p.KW * (wWheelRef - (left + right) / 2) + p.MEQ * aRef * RW / 4, -p.TCB, p.TCB);
+    }
     const diffDes = wRef * HALF_TRACK * p.FY / RW;
     const td = clamp(p.KWD * (diffDes - (right - left) / 2), -p.TD, p.TD);
     for (const L of LEGS) {
@@ -324,8 +337,39 @@ export async function startPlayground(root, { onProgress = () => {}, onReady = (
     camera.position.x += dx; camera.position.y += dy; controls.target.x += dx; controls.target.y += dy;
     trace.length = 0;
   };
-  $('#pg-reset').addEventListener('click', () => teleport(0, 0, 0));
+  $('#pg-reset').addEventListener('click', () => { test = null; setAttitudeMode(); resultEl.textContent = ''; teleport(0, 0, 0); });
+  // ---------- brake test ----------
+  // speed profile: accelerate at 1 m/s2 to V, cruise 1.5 s, brake at the chosen deceleration
+  const decelSl = $('#pg-decel'), resultEl = $('#pg-result'), traceLabel = $('#pg-trace-label');
+  const syncDecel = () => { $('#pg-decel-v').textContent = `${parseFloat(decelSl.value).toFixed(1)} m/s²`; };
+  decelSl.addEventListener('input', syncDecel); syncDecel();
+  let test = null, traceMode = 'attitude';
+  const speedTrace = [];
+  const profile = (t, V, aBr) => {
+    const t1 = V, t2 = t1 + 1.5, t3 = t2 + V / aBr;
+    if (t < t1) return [t, 1];
+    if (t < t2) return [V, 0];
+    if (t < t3) return [V - aBr * (t - t2), -aBr];
+    return [0, 0];
+  };
+  const setAttitudeMode = () => {
+    traceMode = 'attitude';
+    traceLabel.textContent = 'body roll (orange) and pitch (blue), last 10 s, ±20°';
+  };
+  setAttitudeMode();
+  $('#pg-brake').addEventListener('click', () => {
+    teleport(-3.2, 0.3, 0);
+    camera.position.set(-2.4, -2.3, 0.9); controls.target.set(-2.2, 0.3, 0.3);
+    const V = 1.2, aBr = parseFloat(decelSl.value);
+    test = { t: 0, V, aBr, tBrake: V + 1.5, tEnd: V + 1.5 + V / aBr + 1.0, start: null, peak: 0 };
+    speedTrace.length = 0; traceMode = 'speed';
+    traceLabel.textContent = 'speed: reference (dashed) and measured (orange), m/s';
+    resultEl.textContent = `Brake test: 1.2 m/s, then ${aBr.toFixed(1)} m/s² to a stop…`;
+    root.classList.add('pg-driving');
+  });
+
   $('#pg-bank').addEventListener('click', () => {
+    test = null; setAttitudeMode(); resultEl.textContent = '';
     teleport(0.2, -1.1, 0);
     camera.position.set(0.2 + 2.2, -1.1 - 2.4, 1.0); controls.target.set(0.2, -1.1, 0.3);
   });
@@ -396,6 +440,19 @@ export async function startPlayground(root, { onProgress = () => {}, onReady = (
     const W = traceCanvas.width = traceCanvas.clientWidth * devicePixelRatio;
     const H = traceCanvas.height = traceCanvas.clientHeight * devicePixelRatio;
     tg.clearRect(0, 0, W, H);
+    if (traceMode === 'speed') {
+      const vmax = 1.4, y = (v) => H - 4 - (v / vmax) * (H - 8);
+      const n = Math.max(speedTrace.length, Math.round((test ? test.tEnd : 5) * 30));
+      tg.strokeStyle = 'rgba(255,255,255,0.12)'; tg.lineWidth = 1;
+      tg.beginPath(); tg.moveTo(0, y(0)); tg.lineTo(W, y(0)); tg.moveTo(0, y(1.2)); tg.lineTo(W, y(1.2)); tg.stroke();
+      const line = (k, color, dash) => {
+        tg.setLineDash(dash); tg.strokeStyle = color; tg.lineWidth = 2 * devicePixelRatio; tg.beginPath();
+        speedTrace.forEach((s, i) => { const x = (i / (n - 1)) * W; i ? tg.lineTo(x, y(s[k])) : tg.moveTo(x, y(s[k])); });
+        tg.stroke(); tg.setLineDash([]);
+      };
+      line(0, 'rgba(255,255,255,0.75)', [6, 5]); line(1, '#e8590c', []);
+      return;
+    }
     const deg = 20, y = (a) => H / 2 - (a / deg) * (H / 2 - 4);
     tg.strokeStyle = 'rgba(255,255,255,0.18)'; tg.lineWidth = 1;
     tg.beginPath(); tg.moveTo(0, H / 2); tg.lineTo(W, H / 2); tg.stroke();
@@ -427,11 +484,25 @@ export async function startPlayground(root, { onProgress = () => {}, onReady = (
     const vKey = (keys.has('up') ? 1 : 0) - (keys.has('down') ? 1 : 0);
     const wKey = (keys.has('left') ? 1 : 0) - (keys.has('right') ? 1 : 0);
     const n = Math.max(1, Math.round(elapsed / dt));
-    let rp = [0, 0];
+    if (test && (vKey || wKey)) { test = null; resultEl.textContent = 'Brake test stopped: you took the controls.'; }
+    if (!test && traceMode === 'speed' && (vKey || wKey)) { setAttitudeMode(); resultEl.textContent = ''; }
+    let rp = [0, 0], ref = null;
     for (let i = 0; i < n; i++) {
-      rp = ctrl.step(d, vKey, wKey, dt);
+      if (test) {
+        ref = profile(test.t, test.V, test.aBr);
+        rp = ctrl.step(d, 0, 0, dt, ref);
+        if (test.t >= test.tBrake && !test.start) test.start = [d.qpos[0], d.qpos[1]];
+        if (test.t >= test.tBrake - 0.2) test.peak = Math.max(test.peak, Math.abs(rp[1]));
+        test.t += dt;
+      } else rp = ctrl.step(d, vKey, wKey, dt);
       applyDrag();
       mj.mj_step(m, d);
+    }
+    if (test && test.t >= test.tEnd) {
+      const dist = Math.hypot(d.qpos[0] - test.start[0], d.qpos[1] - test.start[1]);
+      const ideal = test.V * test.V / (2 * test.aBr);
+      resultEl.innerHTML = `Stopped in <b>${dist.toFixed(2)} m</b> (ideal ${ideal.toFixed(2)} m) · nose dive <b>${(test.peak * 180 / Math.PI).toFixed(1)}°</b> with leveling ${ctrl.level ? 'on' : 'off'}`;
+      test = null;
     }
     // fallen over? stand it back up where it is
     if (d.qpos[2] < 0.16 || Math.abs(rp[0]) > 1.1 || Math.abs(rp[1]) > 1.1) {
@@ -456,7 +527,12 @@ export async function startPlayground(root, { onProgress = () => {}, onReady = (
     hud.r.textContent = (rp[0] * 180 / Math.PI).toFixed(1);
     hud.p.textContent = (rp[1] * 180 / Math.PI).toFixed(1);
     traceAcc += elapsed;
-    if (traceAcc > 1 / 30) { traceAcc = 0; trace.push([rp[0] * 180 / Math.PI, rp[1] * 180 / Math.PI]); if (trace.length > 300) trace.shift(); drawTrace(); }
+    if (traceAcc > 1 / 30) {
+      traceAcc = 0;
+      trace.push([rp[0] * 180 / Math.PI, rp[1] * 180 / Math.PI]); if (trace.length > 300) trace.shift();
+      if (test && ref) speedTrace.push([ref[0], speed]);
+      drawTrace();
+    }
   }
   onReady();
   requestAnimationFrame(frame);
