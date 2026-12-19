@@ -1,247 +1,425 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gabriele Avi | Robotics Engineer</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabriele Avi | Control Systems &amp; Robotics</title>
+  <meta name="description" content="Gabriele Avi, MSc Mechatronics &amp; Robotics (Politecnico di Milano). Control systems, state estimation and vehicle dynamics. Visiting researcher at the UC Berkeley MPC Lab.">
+  <meta property="og:title" content="Gabriele Avi | Control Systems &amp; Robotics">
+  <meta property="og:description" content="Control systems, state estimation and vehicle dynamics, from simulation to real hardware.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8590c'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EGA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
 
-    <header id="home">
-        <nav>
-            <div class="logo">Gabriele Avi</div>
+  <header class="site-header" id="top">
+    <nav class="nav container">
+      <a href="#top" class="brand">Gabriele Avi</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#now">Now</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#photography">Photography</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Switch light or dark theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="dot"></span> Visiting Student Researcher · UC Berkeley MPC Lab</p>
+        <h1>Gabriele Avi</h1>
+        <p class="hero-role">Control systems · State estimation · Vehicle dynamics</p>
+        <p class="hero-lead">
+          Mechatronics engineer who takes control algorithms from simulation to real hardware.
+          I worked on suspension control at Tesla and on state estimation and torque vectoring in Formula Student.
+          Today I research model predictive control at UC Berkeley, comparing model-based and data-driven approaches.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">See my work</a>
+          <a href="assets/Gabriele_Avi_CV.pdf" class="btn btn-ghost" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> Resume</a>
+        </div>
+        <ul class="hero-social">
+          <li><a href="https://www.linkedin.com/in/gabriele-avi/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a></li>
+          <li><a href="https://github.com/avigabry02" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li>
+          <li><a href="mailto:avigabry@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></li>
+        </ul>
+      </div>
+
+      <!-- A damped step response: a small nod to control theory -->
+      <figure class="hero-plot" aria-hidden="true">
+        <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet">
+          <g class="grid">
+            <line x1="40" y1="220" x2="390" y2="220"/>
+            <line x1="40" y1="20"  x2="40"  y2="220"/>
+            <line x1="40" y1="80"  x2="390" y2="80" class="ref"/>
+          </g>
+          <path class="plot-cmd" d="M40 220 L60 220 L60 80 L390 80"/>
+          <path class="plot-resp" id="resp-path" d=""/>
+          <text x="392" y="74" class="plot-label" text-anchor="end">r(t)</text>
+          <text x="392" y="238" class="plot-label" text-anchor="end">t</text>
+          <text x="46" y="32" class="plot-label">y(t)</text>
+        </svg>
+        <figcaption>step response · ζ = 0.35</figcaption>
+      </figure>
+    </section>
+
+    <!-- NOW -->
+    <section id="now" class="section container">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2>What I'm working on now</h2>
+      </div>
+      <article class="feature">
+        <div class="feature-body">
+          <p class="meta">UC Berkeley · Model Predictive Control Lab · Nov. 2026 – present</p>
+          <h3>Predictive braking and active suspension on a wheel-legged robot</h3>
+          <p>
+            For my MSc thesis I am a visiting researcher in Prof. Francesco Borrelli's MPC Lab.
+            The platform is a Unitree Go2-W, a quadruped with wheels instead of feet: the legs can act as an
+            active suspension while the wheels brake and drive, so it behaves like a small car with a controllable chassis.
+          </p>
+          <p class="question">
+            <span>Research question</span>
+            How do model-based and fully data-driven approaches compare for brake and suspension control of a quadruped robot?
+          </p>
+          <ul class="tag-list">
+            <li>Model predictive control</li>
+            <li>Reinforcement learning</li>
+            <li>System identification</li>
+            <li>MuJoCo · Isaac Lab</li>
+            <li>ROS 2</li>
+            <li>Hardware experiments</li>
+          </ul>
+        </div>
+        <div class="feature-side">
+          <div class="stat"><span class="stat-k">Plant</span><span class="stat-v">Unitree Go2-W</span></div>
+          <div class="stat"><span class="stat-k">Approach</span><span class="stat-v">MPC vs. learned policies</span></div>
+          <div class="stat"><span class="stat-k">Loop</span><span class="stat-v">sim → sysid → robot</span></div>
+          <div class="stat"><span class="stat-k">Advisor</span><span class="stat-v">Prof. F. Borrelli</span></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section container">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2>Experience</h2>
+      </div>
+
+      <ol class="timeline">
+        <li class="tl-item">
+          <div class="tl-date">Nov. 2026 – present<span>Berkeley, CA</span></div>
+          <div class="tl-card">
+            <h3>Visiting Student Researcher (MSc thesis)</h3>
+            <p class="tl-org">UC Berkeley · MPC Lab</p>
             <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#cv-section">Resume</a></li>
-                <li><a href="#hobby">Hobby</a></li>
-                <li><a href="#contact">Contact</a></li>
+              <li>Researching predictive control of braking and active suspension on a legged robot under Prof. Francesco Borrelli.</li>
+              <li>Comparing model-based and fully data-driven approaches for brake and suspension control of a quadruped robot.</li>
             </ul>
-        </nav>
-    </header>
+          </div>
+        </li>
 
-    <section class="hero">
-        <h1>Hi, I'm <span>Gabriele Avi</span></h1>
-        <h2>Mechatronics & Control Systems Engineer</h2>
-        <p>Strong passion for robotics, control systems, and state estimation. I turn theoretical knowledge into tangible, high-performance systems.</p>
-        <a href="#projects" class="btn">View Projects</a>
+        <li class="tl-item">
+          <div class="tl-date">Apr. – Sept. 2026<span>Spain</span></div>
+          <div class="tl-card">
+            <h3>Vehicle Dynamics Controls Engineering Intern</h3>
+            <p class="tl-org">Tesla · Chassis Control Systems, at Applus+ IDIADA</p>
+            <ul>
+              <li>Designed and simulated suspension control algorithms (LQR, H<sub>∞</sub>) in MATLAB/Simulink and C to improve vehicle dynamics.</li>
+              <li>Performed system identification and suspension valve calibration; developed automated test procedures for hardware rigs.</li>
+              <li>Deployed embedded control software to vehicle ECUs over CAN, then calibrated and validated it on track to correlate simulation models with the physical vehicle.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="tl-item">
+          <div class="tl-date">May – Dec. 2025<span>Milan, Italy</span></div>
+          <div class="tl-card">
+            <h3>Torque Vectoring Control</h3>
+            <p class="tl-org">Formula Student Team Dynamis</p>
+            <ul>
+              <li>Developed an Extended Kalman Filter in MATLAB/Simulink fusing IMU and wheel-speed data for yaw-rate and vehicle-velocity estimation, checked against a Kistler reference sensor.</li>
+              <li>Refined the non-linear vehicle model behind the torque-vectoring controller to optimize torque distribution and stability.</li>
+              <li>Implemented yaw-moment control with torque allocation under motor limits; validated on yaw-rate tracking and lap-time consistency.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="tl-item">
+          <div class="tl-date">Oct. 2023 – July 2024<span>Trento, Italy</span></div>
+          <div class="tl-card">
+            <h3>Chassis Design</h3>
+            <p class="tl-org">Formula Student Team Eagle</p>
+            <ul>
+              <li>Redesigned the anti-roll bar support with topology optimization (nTopology), achieving a 70% mass reduction; verified in Ansys under 6 load cases.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
     </section>
 
-    <section id="about" class="section">
-        <h2>About Me</h2>
-        <p>Highly motivated Mechatronics Engineering graduate with a strong passion for robotics, control systems, and state estimation.</p>
-        <p>A proactive self-starter with proven academic achievements, strong teamwork and communication skills, and hands-on experience gained through Formula Student projects. Currently seeking an internship in a stimulating international environment where I can contribute effectively while further developing my technical and soft skills.</p>
-    </section>
-
-    <section id="education" class="section dark">
-        <h2>Education</h2>
-        <div class="education-grid">
-            <div class="education-item">
-                <div class="logo-container">
-                    <img src="assets/img/uni_trento_logo.png" alt="University of Trento Logo">
-                </div>
-                <h3>Università di Trento</h3>
-                <p>Bachelor of Engineering in Industrial Engineering</p>
-                <p>Sept. 2021 - Sept. 2024</p>
-            </div>
-            <div class="education-item">
-                <div class="logo-container">
-                    <img src="assets/img/uni_polimi_logo.png" alt="Politecnico di Milano Logo">
-                </div>
-                <h3>Politecnico di Milano</h3>
-                <p>Master of Science in Mechatronics and Robotics Engineering</p>
-                <p>Sept. 2024 - in progress</p>
-            </div>
-            <div class="education-item">
-                <div class="logo-container">
-                    <img src="assets/img/tu_berlin_logo.png" alt="TU Berlin Logo">
-                </div>
-                <h3>Technische Universität Berlin</h3>
-                <p>Erasmus exchange in Robotics Engineering</p>
-                <p>Oct. 2025 - Mar. 2026</p>
-            </div>
-        </div>
-    </section>
-    
-    <section id="skills" class="section">
-        <h2>Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-item">
-                <div class="icon-container">
-                    <img src="assets/img/matlab.jpeg" alt="C++ icon">
-                </div>
-                <h3>C++, Python, MATLAB</h3>
-                <p>Programming Languages</p>
-            </div>
-            <div class="skill-item">
-                <div class="icon-container">
-                    <img src="assets/img/inventor.png" alt="CAD icon">
-                </div>
-                <h3>Inventor, Fusion360, AutoCAD, nTopology, Altair</h3>
-                <p>Technical Modelling</p>
-            </div>
-            <div class="skill-item">
-                <div class="icon-container">
-                    <img src="assets/img/simulink.jpeg" alt="ROS icon">
-                </div>
-                <h3>Simulink, PumaSim</h3>
-                <p>Robotics Frameworks & Simulation</p>
-            </div>
-            <div class="skill-item">
-                <div class="icon-container">
-                    <img src="assets/img/tensor.png" alt="FEM Analysis icon">
-                </div>
-                <h3>Keras, Tensorflow</h3>
-                <p>Libraries</p>
-            </div>
-            <div class="skill-item">
-                <div class="icon-container">
-                    <img src="assets/img/arduino.jpeg" alt="Electronics icon">
-                </div>
-                <h3>Arduino, UltimakerCura, Office Suite</h3>
-                <p>Other</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects" class="section dark">
+    <!-- PROJECTS -->
+    <section id="projects" class="section container">
+      <div class="section-head">
+        <span class="section-num">03</span>
         <h2>Projects</h2>
+      </div>
 
-        <div class="project-card">
-            <video controls loop muted autoplay playsinline 
-                src="assets/video/ekf_video.mp4" 
-                alt="EKF Localization Video">
-                Il tuo browser non supporta l'elemento video.
-            </video>
-            <div class="project-info">
-                <h3>Mobile Robot Localization via Extended Kalman Filter</h3>
-                <p class="project-date"><i class="far fa-calendar-alt"></i> Nov - Dec 2025</p>
-                <p>Developed an EKF algorithm from scratch for the "Lost in the Woods" dataset. Fused noisy odometry with sparse LiDAR data, analyzing linearization consistency (CRLB) and implementing dynamic matrix resizing.</p>
-                <a href="https://github.com/avigabry02/Mobile-Robot-Localization-Sensor-Fusion-via-Extended-Kalman-Filter-EKF-" target="_blank" class="project-link">View Repository <i class="fab fa-github"></i></a>
-            </div>
-        </div>
+      <div class="filters" role="toolbar" aria-label="Filter projects">
+        <button class="filter is-active" data-filter="all">All</button>
+        <button class="filter" data-filter="control">Control &amp; estimation</button>
+        <button class="filter" data-filter="ml">Perception &amp; ML</button>
+        <button class="filter" data-filter="mech">Structures &amp; design</button>
+      </div>
 
-        <div class="project-card">
-            <video controls loop muted autoplay playsinline 
-                src="assets/video/visual_servoing.mov" 
-                alt="Visual Servoing Puma 560 Video">
-                Il tuo browser non supporta l'elemento video.
-            </video>
-            <div class="project-info">
-                <h3>Visual Servoing & Control of a Puma Manipulator</h3>
-                <p class="project-date"><i class="far fa-calendar-alt"></i> Nov - Dec 2025</p>
-                <p>Implemented Image-Based Visual Servoing (IBVS) on a 6-DOF robot using OpenCV and C++. Designed a non-linear model-based controller for friction compensation and robust feature tracking (Hough Transform).</p>
-                <a href="https://github.com/avigabry02/Visual-Servoing-and-Control-of-the-Puma-Manipulator" target="_blank" class="project-link">View Repository <i class="fab fa-github"></i></a>
-            </div>
-        </div>
+      <div class="project-grid">
 
-        <div class="project-card">
-            <video controls loop muted autoplay playsinline 
-                src="assets/video/batch_estimation_video.mp4" 
-                alt="Sparse Batch Estimation Video">
-                Il tuo browser non supporta l'elemento video.
-            </video>
-            <div class="project-info">
-                <h3>Batch Estimation & Sensor Fusion for Localization</h3>
-                <p class="project-date"><i class="far fa-calendar-alt"></i> Oct - Nov 2025</p>
-                <p>Developed a sparse Batch Linear Gaussian Estimator fusing odometry and laser data for robust 1D robot localization and statistical validation (consistency). Solved system via Weighted Least Squares (MATLAB).</p>
-                <a href="https://github.com/avigabry02/Batch-Linear-Gaussian-Estimation" target="_blank" class="project-link">View Repository <i class="fab fa-github"></i></a>
-            </div>
-        </div>
+        <article class="project" data-cat="ml">
+          <div class="project-media"><img src="assets/img/project_acoustic.jpg" alt="Spectrogram view of the acoustic sensing data collection GUI" loading="lazy"></div>
+          <div class="project-body">
+            <p class="meta">TU Berlin · Oct. 2025 – Mar. 2026</p>
+            <h3>Active Acoustic Sensing for Contact-Rich Manipulation</h3>
+            <p>A three-fingered gripper with bone-conduction transducers that recognises 8 objects from their vibrations. An excitation signal designed with Fisher Discriminant Analysis reached 89.3% accuracy on a held-out day, against 83.1% for a linear sweep (p &lt; 0.01). Also tested how well the classifier transfers across days and sensor hardware.</p>
+            <ul class="tag-list small"><li>Python</li><li>scikit-learn</li><li>Signal processing</li><li>Hardware</li></ul>
+            <a href="https://github.com/avigabry02/RobProj26-Bone-Conductor-Transducer" target="_blank" rel="noopener" class="project-link">Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
 
-        <div class="project-card">
-            <img src="assets/img/project_modal_analysis.png" alt="Experimental Modal Analysis Project Image">
-            <div class="project-info">
-                <h3>Experimental Modal Analysis & FEM Validation</h3>
-                <p class="project-date"><i class="far fa-calendar-alt"></i> Apr - June 2025</p>
-                <p>Deep structural dynamics project combining Finite Element simulations with experimental impact hammer test data to fully characterize a metallic plate's vibrational behavior (SDOF/MDOF analysis in MATLAB).</p>
-                <a href="https://github.com/avigabry02/Experimental-Modal-Analisys" target="_blank" class="project-link">View Repository <i class="fab fa-github"></i></a>
-            </div>
-        </div>
+        <article class="project" data-cat="control">
+          <div class="project-media"><video src="assets/video/ekf_video.mp4#t=0.1" muted loop playsinline preload="metadata" aria-label="EKF localization result"></video></div>
+          <div class="project-body">
+            <p class="meta">TU Berlin · Nov. – Dec. 2025</p>
+            <h3>EKF Localization for a Mobile Robot</h3>
+            <p>Extended Kalman Filter written from scratch on the "Lost in the Woods" dataset, fusing odometry with range-bearing measurements to reach 0.1 m pose error. Analysed the consistency–accuracy trade-off and linearization effects with a Cramér–Rao bound analysis.</p>
+            <ul class="tag-list small"><li>EKF</li><li>Sensor fusion</li><li>MATLAB</li></ul>
+            <a href="https://github.com/avigabry02/Mobile-Robot-Localization-Sensor-Fusion-via-Extended-Kalman-Filter-EKF-" target="_blank" rel="noopener" class="project-link">Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
 
-        <div class="project-card">
-            <video controls loop muted autoplay playsinline 
-                    src="assets/video/fem.mp4" 
-                    alt="FEM in Structural Dynamics (Conveyor System) Project Video">
-                    Il tuo browser non supporta l'elemento video.
-            </video>
-            <div class="project-info">
-                <h3>FEM in Structural Dynamics (Conveyor System)</h3>
-                <p class="project-date"><i class="far fa-calendar-alt"></i> Jan - Mar 2025</p>
-                <p>Developed a 2D FE model of a steel conveyor structure. Analysis includes Modal Analysis, FRF computation, Moving Load simulation, and structural modification for deflection reduction (50% target met).</p>
-                <a href="https://github.com/avigabry02/Finite-Element-Method-in-Structural-Dynamics" target="_blank" class="project-link">View Repository <i class="fab fa-github"></i></a>
-            </div>
-        </div>
+        <article class="project" data-cat="control">
+          <div class="project-media"><video src="assets/video/visual_servoing.mp4#t=0.1" muted loop playsinline preload="metadata" aria-label="Visual servoing of the Puma 560"></video></div>
+          <div class="project-body">
+            <p class="meta">TU Berlin · Nov. – Dec. 2025</p>
+            <h3>Visual Servoing &amp; Control of a Puma Manipulator</h3>
+            <p>Image-based visual servoing on a 6-DOF arm with OpenCV and C++. A non-linear model-based controller compensates friction, and features are tracked robustly with the Hough transform.</p>
+            <ul class="tag-list small"><li>C++</li><li>OpenCV</li><li>IBVS</li><li>Non-linear control</li></ul>
+            <a href="https://github.com/avigabry02/Visual-Servoing-and-Control-of-the-Puma-Manipulator" target="_blank" rel="noopener" class="project-link">Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
 
-        <div class="project-card">
-            <img src="assets/img/project_hub_carrier.png" alt="Topology Optimization of EV Hub Carrier Project Image">
-            <div class="project-info">
-                <h3>Topology Optimization of EV Hub Carrier</h3>
-                <p class="project-date"><i class="far fa-calendar-alt"></i> Nov - Dic 2024</p>
-                <p>Weight minimization and stiffness maximization for a Shell Eco-marathon vehicle component. Optimized design achieved 70% mass reduction under six real-world loading conditions (Altair Hyperworks/Inspire).</p>
-                <a href="https://github.com/avigabry02/Topology-optimization-of-an-electric-vehicle-hub-carrier" target="_blank" class="project-link">View Repository <i class="fab fa-github"></i></a>
-            </div>
-        </div>
-        
-        <div class="project-card">
-            <img src="assets/img/project_robot_arm.jpeg" alt="Mobile Anthropomorphic Robotic Arm Project Image">
-            <div class="project-info">
-                <h3>Bachelor's Thesis: Mobile Anthropomorphic Robotic Arm</h3>
-                <p class="project-date"><i class="far fa-calendar-alt"></i> June - Sept 2024</p>
-                <p>Theoretical and Simulink-based modeling of a 3-DOF robotic arm on a mobile platform for pick-and-place tasks. Includes Kinematic/Dynamic Analysis and PID Control evaluation.</p>
-                <a href="https://github.com/avigabry02/Mobile-Anthropomorphic-Robotic-Arm" target="_blank" class="project-link">View Repository <i class="fab fa-github"></i></a>
-            </div>
-        </div>
+        <article class="project" data-cat="ml">
+          <div class="project-media"><img src="assets/img/project_excavator.jpg" alt="Automatically labelled construction-site frames" loading="lazy"></div>
+          <div class="project-body">
+            <p class="meta">Jan. 2026</p>
+            <h3>AI Vision System for Autonomous Excavators</h3>
+            <p>Vision-language pipeline that finds targets on a construction site from natural-language commands. Frames filtered with CLIP, labelled automatically by Florence-2 (teacher), then used to fine-tune LLaMA 3.2 11B Vision with 4-bit QLoRA on a single T4 GPU (student).</p>
+            <ul class="tag-list small"><li>PyTorch</li><li>QLoRA</li><li>Vision-language models</li></ul>
+            <a href="https://github.com/avigabry02/AI-Vision-System-for-Autonomous-Excavators" target="_blank" rel="noopener" class="project-link">Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
 
-        <div class="project-card">
-            <img src="assets/img/fsae.png" alt="Formula SAE Team Projects Project Image">
-            <div class="project-info">
-                <h3>Formula SAE Team Projects</h3>
-                <p class="project-date"><i class="far fa-calendar-alt"></i> 2022 - 2024</p>
-                <p>Portfolio of projects including ARB pin dimensioning (Mathematica), Potentiometer Support CAD, and Topology Optimization of the main ARB support structure (nTopology/Ansys).</p>
-                <a href="https://github.com/avigabry02/Eagle-Formula-Student-Trento" target="_blank" class="project-link">View Repository <i class="fab fa-github"></i></a>
-            </div>
-        </div>
-        
+        <article class="project" data-cat="control">
+          <div class="project-media"><video src="assets/video/batch_estimation_video.mp4#t=0.1" muted loop playsinline preload="metadata" aria-label="Batch estimation result"></video></div>
+          <div class="project-body">
+            <p class="meta">TU Berlin · Oct. – Nov. 2025</p>
+            <h3>Batch Estimation &amp; Sensor Fusion for Localization</h3>
+            <p>Sparse batch linear-Gaussian estimator fusing odometry and laser data for 1D robot localization, solved as weighted least squares, with statistical consistency checks.</p>
+            <ul class="tag-list small"><li>Estimation</li><li>Least squares</li><li>MATLAB</li></ul>
+            <a href="https://github.com/avigabry02/Batch-Linear-Gaussian-Estimation" target="_blank" rel="noopener" class="project-link">Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+
+        <article class="project" data-cat="mech">
+          <div class="project-media"><img src="assets/img/project_modal_analysis.png" alt="Experimental modal analysis of a metal plate" loading="lazy"></div>
+          <div class="project-body">
+            <p class="meta">Politecnico di Milano · Apr. – June 2025</p>
+            <h3>Experimental Modal Analysis &amp; FEM Validation</h3>
+            <p>Finite element simulations compared with impact-hammer test data to characterise the vibrations of a metal plate (SDOF/MDOF identification in MATLAB).</p>
+            <ul class="tag-list small"><li>Modal analysis</li><li>FEM</li><li>MATLAB</li></ul>
+            <a href="https://github.com/avigabry02/Experimental-Modal-Analisys" target="_blank" rel="noopener" class="project-link">Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+
+        <article class="project" data-cat="mech">
+          <div class="project-media"><video src="assets/video/fem.mp4#t=0.1" muted loop playsinline preload="metadata" aria-label="FEM moving load simulation"></video></div>
+          <div class="project-body">
+            <p class="meta">Politecnico di Milano · Jan. – Mar. 2025</p>
+            <h3>FEM in Structural Dynamics (Conveyor System)</h3>
+            <p>2D finite element model of a steel conveyor: modal analysis, FRFs, moving-load simulation and a structural change that met the 50% deflection-reduction target.</p>
+            <ul class="tag-list small"><li>FEM</li><li>Structural dynamics</li><li>MATLAB</li></ul>
+            <a href="https://github.com/avigabry02/Finite-Element-Method-in-Structural-Dynamics" target="_blank" rel="noopener" class="project-link">Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+
+        <article class="project" data-cat="mech">
+          <div class="project-media"><img src="assets/img/project_hub_carrier.png" alt="Topology-optimized EV hub carrier" loading="lazy"></div>
+          <div class="project-body">
+            <p class="meta">Politecnico di Milano · Nov. – Dec. 2024</p>
+            <h3>Topology Optimization of an EV Hub Carrier</h3>
+            <p>Mass minimisation with stiffness constraints for a Shell Eco-marathon hub carrier: 70% lighter under six real loading conditions (Altair HyperWorks / Inspire).</p>
+            <ul class="tag-list small"><li>Topology optimization</li><li>Altair</li></ul>
+            <a href="https://github.com/avigabry02/Topology-optimization-of-an-electric-vehicle-hub-carrier" target="_blank" rel="noopener" class="project-link">Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+
+        <article class="project" data-cat="control">
+          <div class="project-media"><img src="assets/img/project_robot_arm.jpeg" alt="3-DOF robotic arm prototype" loading="lazy"></div>
+          <div class="project-body">
+            <p class="meta">Università di Trento · June – Sept. 2024</p>
+            <h3>Bachelor's Thesis: Mobile Anthropomorphic Robotic Arm</h3>
+            <p>Kinematic and dynamic model of a 3-DOF arm on a mobile platform for pick-and-place, simulated in Simulink, with an evaluation of PID control.</p>
+            <ul class="tag-list small"><li>Robot dynamics</li><li>Simulink</li><li>PID</li></ul>
+            <a href="https://github.com/avigabry02/Mobile-Anthropomorphic-Robotic-Arm" target="_blank" rel="noopener" class="project-link">Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+
+        <article class="project" data-cat="mech">
+          <div class="project-media"><img src="assets/img/fsae.png" alt="Anti-roll bar support design" loading="lazy"></div>
+          <div class="project-body">
+            <p class="meta">Eagle Formula Student · 2023 – 2024</p>
+            <h3>Formula Student Chassis Parts</h3>
+            <p>Anti-roll bar pin sizing (Mathematica), potentiometer support CAD, and topology optimization of the main anti-roll bar support (nTopology / Ansys).</p>
+            <ul class="tag-list small"><li>nTopology</li><li>Ansys</li><li>CAD</li></ul>
+            <a href="https://github.com/avigabry02/Eagle-Formula-Student-Trento" target="_blank" rel="noopener" class="project-link">Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+
+      </div>
     </section>
 
-    <section id="cv-section" class="section dark">
-        <h2>Resume</h2>
-        <p>Download my resume to know more about me.</p>
-
-        <a href="assets/AVI gabriele.pdf" download="Gabriele_Avi_CV.pdf" class="btn">
-            <i class="fas fa-download"></i> Download Resume (PDF)
-        </a>
-</section>
-
-    <section id="hobby" class="section">
-        <h2>Hobby & Photography</h2>
-        <p>Beyond engineering, I have a passion for photography, capturing moments and perspectives from my travels and daily life. Here are some of my favorite shots:</p>
-        <div class="hobby-gallery">
-            <img src="assets/img/hobby_photo1.jpg" alt="Landscape Dolomites">
-            <img src="assets/img/hobby_photo2.png" alt="Passo Rolle Photo">
-            <img src="assets/img/2.jpg" alt="Monument Valley WE Coast California"> </div>
+    <!-- EDUCATION -->
+    <section id="education" class="section container">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2>Education</h2>
+      </div>
+      <div class="edu-grid">
+        <div class="edu">
+          <p class="meta">Sept. 2024 – Oct. 2027 (expected)</p>
+          <h3>MSc Mechatronics and Robotics</h3>
+          <p class="edu-school">Politecnico di Milano</p>
+          <p class="edu-note">GPA 3.9 / 4.0 · Thesis at UC Berkeley</p>
+        </div>
+        <div class="edu">
+          <p class="meta">Oct. 2025 – Mar. 2026</p>
+          <h3>Erasmus exchange, Robotics &amp; Machine Learning</h3>
+          <p class="edu-school">Technische Universität Berlin</p>
+          <p class="edu-note">Berlin, Germany</p>
+        </div>
+        <div class="edu">
+          <p class="meta">Sept. 2021 – Sept. 2024</p>
+          <h3>BSc Industrial Engineering</h3>
+          <p class="edu-school">Università di Trento</p>
+          <p class="edu-note">GPA 3.5 / 4.0</p>
+        </div>
+      </div>
     </section>
 
-    <section id="contact" class="section dark">
-        <h2>Contact</h2>
-        <p>If you are interested in collaborating or have any questions, please contact me:</p>
+    <!-- SKILLS -->
+    <section id="skills" class="section container">
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <h2>Skills</h2>
+      </div>
+      <div class="skills">
+        <div class="skill-group">
+          <h3><i class="fa-solid fa-wave-square"></i> Control &amp; estimation</h3>
+          <ul class="tag-list"><li>MPC</li><li>LQR</li><li>H<sub>∞</sub></li><li>PID</li><li>Kalman filtering (EKF)</li><li>System identification</li><li>Vehicle dynamics</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3><i class="fa-solid fa-code"></i> Software</h3>
+          <ul class="tag-list"><li>C</li><li>C++</li><li>Python</li><li>MATLAB / Simulink</li><li>ROS 2</li><li>Git</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3><i class="fa-solid fa-cube"></i> Simulation &amp; learning</h3>
+          <ul class="tag-list"><li>MuJoCo</li><li>Isaac Lab</li><li>PyTorch</li><li>Keras / TensorFlow</li><li>scikit-learn</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3><i class="fa-solid fa-microchip"></i> Hardware</h3>
+          <ul class="tag-list"><li>CAN</li><li>CANape</li><li>ECU deployment</li><li>Track testing</li><li>Arduino</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3><i class="fa-solid fa-compass-drafting"></i> CAD &amp; FEM</h3>
+          <ul class="tag-list"><li>Inventor</li><li>Fusion 360</li><li>AutoCAD</li><li>nTopology</li><li>Altair HyperWorks</li><li>Ansys</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3><i class="fa-solid fa-language"></i> Languages</h3>
+          <ul class="tag-list"><li>Italian (native)</li><li>English (fluent)</li><li>German (basic)</li><li>Spanish (basic)</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTOGRAPHY -->
+    <section id="photography" class="section container">
+      <div class="section-head">
+        <span class="section-num">06</span>
+        <h2>Photography</h2>
+      </div>
+      <p class="section-intro">Away from the desk I take photos of the places I travel through, from the Dolomites at home to the American West.</p>
+      <div class="gallery">
+        <button class="shot tall" data-full="assets/img/photos/golden-gate.jpg"><img src="assets/img/photos/golden-gate.jpg" alt="Golden Gate Bridge from the beach" loading="lazy"></button>
+        <button class="shot wide" data-full="assets/img/photos/monument-valley.jpg"><img src="assets/img/photos/monument-valley.jpg" alt="Monument Valley at sunset" loading="lazy"></button>
+        <button class="shot tall" data-full="assets/img/photos/antelope-canyon.jpg"><img src="assets/img/photos/antelope-canyon.jpg" alt="Antelope Canyon" loading="lazy"></button>
+        <button class="shot wide" data-full="assets/img/photos/dolomites.jpg"><img src="assets/img/photos/dolomites.jpg" alt="Dolomites landscape" loading="lazy"></button>
+        <button class="shot pano" data-full="assets/img/photos/passo-rolle.jpg"><img src="assets/img/photos/passo-rolle.jpg" alt="Pale di San Martino at sunset from Passo Rolle" loading="lazy"></button>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section container">
+      <div class="contact">
+        <h2>Let's talk</h2>
+        <p>Interested in control, vehicle dynamics or robotics? I'm happy to hear about research collaborations and roles.</p>
         <div class="contact-links">
-            <a href="mailto:avigabry@gmail.com"><i class="fas fa-envelope"></i> avigabry@gmail.com</a>
-            <a href="https://www.linkedin.com/in/gabriele-avi/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-            <a href="https://github.com/avigabry02" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          <a href="mailto:avigabry@gmail.com" class="btn btn-primary"><i class="fa-solid fa-envelope"></i> avigabry@gmail.com</a>
+          <a href="https://www.linkedin.com/in/gabriele-avi/" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+          <a href="https://github.com/avigabry02" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-github"></i> GitHub</a>
+          <a href="assets/Gabriele_Avi_CV.pdf" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-solid fa-file-arrow-down"></i> Resume (PDF)</a>
         </div>
+      </div>
     </section>
 
-    <footer>
-        <p>&copy; 2025 Gabriele Avi. Built with HTML, CSS, and JS.</p>
-    </footer>
+  </main>
 
-    <script src="script.js"></script>
+  <footer class="footer container">
+    <p>© 2026 Gabriele Avi · Berkeley, CA</p>
+    <a href="#top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="icon-btn lightbox-close" aria-label="Close photo"><i class="fa-solid fa-xmark"></i></button>
+    <img alt="">
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
